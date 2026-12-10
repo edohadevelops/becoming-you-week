@@ -1,8 +1,7 @@
-import { DAYS } from "../schedule.js";
 import { fmt, lanes, tm } from "../util.js";
 import EventBlock from "./EventBlock.jsx";
 const START = 6, END = 24, CP = 60, CH = (END - START) * CP;
-export default function Calendar({ hidden, onPick }) {
+export default function Calendar({ days: DAYS, hidden, onPick }) {
   return (
     <div className="cal" style={{ "--ch": CH, "--cp": CP }}>
       <div className="ch" />

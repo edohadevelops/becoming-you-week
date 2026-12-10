@@ -1,8 +1,7 @@
-import { DAYS } from "../schedule.js";
 import { fmt, lanes, nowInfo, tm } from "../util.js";
 import EventBlock from "./EventBlock.jsx";
 const START = 6, END = 24, HW = 70, ROWH = 92;
-export default function Timetable({ hidden, onPick }) {
+export default function Timetable({ days: DAYS, hidden, onPick }) {
   const n = nowInfo();
   const hours = Array.from({ length: END - START }, (_, i) => START + i);
   return (

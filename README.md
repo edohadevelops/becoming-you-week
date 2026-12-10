@@ -16,6 +16,13 @@ npm run dev      # local preview
 npm run build    # production build in dist/
 ```
 
+## Together database sync
+The app uses the same Supabase table as Together (`together_data`) but only reads and writes one row, `week_plan_2026_12_14`. Nothing else in Together is touched.
+- **Check off blocks:** tap a block in the Simple table. The checkmarks save to the database and reload on any device.
+- **Save to Together:** pushes the schedule from `src/schedule.js` into the database. Tap it once the first time.
+- **Setup:** copy `.env.example` to `.env.local` and fill in the same Supabase URL and anon key Together uses. For the GitHub Pages site, add them as repository secrets named `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` (Settings > Secrets and variables > Actions).
+- Without keys the app still works, just local only.
+
 ## Edit the schedule
 All times, titles, notes and the simple table cells are in `src/schedule.js`.
 Placeholders to confirm: Highway Patrol time, Sat/Sun delivery hours, Sunday church time, restaurant lunch hours, Dec 18 Showboat lunch sailing.

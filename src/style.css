@@ -55,3 +55,10 @@ main{max-width:1400px;margin:0 auto;padding:0 16px 40px}
 .st td small{display:block;margin-top:4px;font-size:.82rem;opacity:.92;line-height:1.25}
 .st tr.today th{background:#ffe27a;color:#000;border-radius:10px}
 .corner{left:0;z-index:3}
+
+.sync{font-size:.85rem;color:var(--mute)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.st td{cursor:pointer}
+.st td.done{filter:saturate(.5) brightness(.85)}
+.st td.done b{text-decoration:line-through}
+@media print{.sync{display:none}}
