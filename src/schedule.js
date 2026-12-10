@@ -1,6 +1,6 @@
 // Edit this file to change the schedule. Times are 24h "HH:MM".
 // Categories: prayer, plan, work, outing, meal, rest, travel, church, wind
-window.CATEGORIES = {
+export const CATEGORIES = {
   prayer: { label: "Prayer", color: "#7c5cbf" },
   plan:   { label: "Planning", color: "#2f6fdb" },
   work:   { label: "Deliveries", color: "#e08a1e" },
@@ -12,7 +12,7 @@ window.CATEGORIES = {
   wind:   { label: "Wind down / bed", color: "#3b3f5c" }
 };
 
-window.TBD = {
+export const TBD = {
   highwayPatrol: "Highway Patrol time TBD (placeholder 9:00-12:30)",
   satSunHours: "Sat/Sun delivery hours are placeholders",
   church: "Church time is a placeholder"
@@ -32,7 +32,7 @@ const wrap = [
   { s: "23:00", e: "23:59", t: "Bed", c: "wind" }
 ];
 
-window.DAYS = [
+export const DAYS = [
   { key: "mon", name: "Mon", date: "Dec 14", theme: "Becoming You",
     events: [
       { s: "06:30", e: "07:00", t: "Wake up", c: "rest" },
@@ -122,8 +122,8 @@ window.DAYS = [
 ];
 
 // ---- Simple table view (Mon-Fri). span = number of 2-hour columns. ----
-window.TABLE_COLS = ["7–9","9–11","11–1","1–3","3–5","5–7","7–9","9–11"];
-window.TABLE = [
+export const TABLE_COLS = ["7–9","9–11","11–1","1–3","3–5","5–7","7–9","9–11"];
+export const TABLE = [
   { day:"Mon", date:"14", cells:[
     {i:"🙏",t:"Prayer",c:"prayer"},
     {i:"🚔",t:"Highway Patrol + lunch",s:"time TBD",c:"travel",span:2},
