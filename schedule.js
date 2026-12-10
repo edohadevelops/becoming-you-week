@@ -120,3 +120,42 @@ window.DAYS = [
       { s: "22:00", e: "23:00", t: "Wind down", c: "wind" },
       { s: "23:00", e: "23:59", t: "Bed", c: "wind" } ] }
 ];
+
+// ---- Simple table view (Mon-Fri). span = number of 2-hour columns. ----
+window.TABLE_COLS = ["7–9","9–11","11–1","1–3","3–5","5–7","7–9","9–11"];
+window.TABLE = [
+  { day:"Mon", date:"14", cells:[
+    {i:"🙏",t:"Prayer",c:"prayer"},
+    {i:"🚔",t:"Highway Patrol + lunch",s:"time TBD",c:"travel",span:2},
+    {i:"🧠",t:"Becoming You",s:"solo, then share + pray",c:"plan"},
+    {i:"🔍",t:"Pick 1 flaw + 1 sin",s:"then 🏊 swim + sauna at 4",c:"plan"},
+    {i:"🛵",t:"Deliveries 5–10",s:"wind down, bed 11",c:"work",span:3}]},
+  { day:"Tue", date:"15", cells:[
+    {i:"🙏",t:"Prayer",c:"prayer"},
+    {i:"💪",t:"Gym + breakfast",c:"rest"},
+    {i:"🎯",t:"Vision 2027",s:"school, work, income",c:"plan"},
+    {i:"🐠",t:"Aquarium + lights",s:"Wonders of Wildlife, 1:45 to 4:30",c:"outing",span:2},
+    {i:"🛵",t:"Deliveries 5–10",s:"wind down, bed 11",c:"work",span:3}]},
+  { day:"Wed", date:"16", cells:[
+    {i:"🙏",t:"Prayer",c:"prayer"},
+    {i:"💪",t:"Gym + breakfast",c:"rest"},
+    {i:"💰",t:"Savings + court wedding plan",c:"plan"},
+    {i:"🍽️",t:"Lunch with a view",s:"Vantage Rooftop",c:"meal"},
+    {i:"🎳",t:"Bowling + arcade",s:"Andy B's",c:"outing"},
+    {i:"🛵",t:"Deliveries 5–10",s:"wind down, bed 11",c:"work",span:3}]},
+  { day:"Thu", date:"17", cells:[
+    {i:"🙏",t:"Prayer",c:"prayer"},
+    {i:"💪",t:"Gym + breakfast",c:"rest"},
+    {i:"🖼️",t:"Vision boards + declarations",s:"planning DONE ✅",c:"plan"},
+    {i:"🍽️",t:"Lunch in Ozark",s:"The Garrison",c:"meal"},
+    {i:"🌅",t:"Sunset on a rooftop",s:"Eyrie, read declarations aloud",c:"outing"},
+    {i:"🛵",t:"Deliveries 5–10",s:"wind down, bed 11",c:"work",span:3}]},
+  { day:"Fri", date:"18", cells:[
+    {i:"🙏",t:"Prayer",c:"prayer"},
+    {i:"💪",t:"Gym + pack",c:"rest"},
+    {i:"🚗",t:"Drive to Branson + check in",c:"travel"},
+    {i:"🚢",t:"Showboat lunch cruise",s:"12:30 to 2:30",c:"outing"},
+    {i:"🍽️",t:"Chateau Grille + 🎡",s:"lake view, Ferris wheel at dusk",c:"meal"},
+    {i:"🚗",t:"Drive home + cozy dinner",c:"travel"},
+    {i:"🎬",t:"Movie night at home",s:"Home Alone, Elf, The Holiday · bed 11",c:"outing",span:2}]}
+];

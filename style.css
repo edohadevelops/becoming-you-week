@@ -42,3 +42,16 @@ main{max-width:1400px;margin:0 auto;padding:0 16px 40px}
  body{font-size:18px;letter-spacing:.04em}.bar,#detail{display:none}
  .scroll{overflow:visible;border:0}.ev{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:.85rem}
  @page{size:landscape;margin:10mm}}
+
+.st-wrap{overflow:auto}
+.st{border-collapse:separate;border-spacing:6px;min-width:1250px;width:100%;table-layout:fixed;font-size:1.05rem;letter-spacing:.03em}
+.st th{font-size:1.1rem;padding:10px 4px;color:var(--ink);text-align:center}
+.st thead th{position:sticky;top:0;background:var(--card);border-bottom:3px solid var(--ink)}
+.st tbody th{width:92px;position:sticky;left:0;background:var(--card);z-index:2;text-align:left;padding-left:8px}
+.st tbody th b{display:block;font-size:1.3rem}.st tbody th span{font-size:.8rem;color:var(--mute);font-weight:400}
+.st td{color:#fff;border-radius:14px;padding:12px 10px;text-align:center;vertical-align:middle;height:128px}
+.st td .ic{display:block;font-size:2rem;line-height:1.1;margin-bottom:4px}
+.st td b{display:block;font-size:1.05rem;line-height:1.25}
+.st td small{display:block;margin-top:4px;font-size:.82rem;opacity:.92;line-height:1.25}
+.st tr.today th{background:#ffe27a;color:#000;border-radius:10px}
+.corner{left:0;z-index:3}

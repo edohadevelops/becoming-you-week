@@ -4,7 +4,7 @@ const START=6,END=24; // axis hours
 const $=s=>document.querySelector(s);
 const tm=s=>{const[a,b]=s.split(":").map(Number);return a+b/60};
 const fmt=h=>{h=Math.round(h*60);let H=Math.floor(h/60)%24,M=h%60;const ap=H>=12?"PM":"AM";H=H%12||12;return H+(M?":"+String(M).padStart(2,"0"):"")+" "+ap};
-let view="timetable",hidden=new Set();
+let view="table",hidden=new Set();
 try{view=localStorage.getItem("byw-view")||view}catch(e){}
 
 function lanes(evs){ // lanes assigned per overlapping cluster
@@ -72,12 +72,24 @@ function calendar(){
   });
   return c;
 }
+function simpleTable(){
+  const wrap=document.createElement("div");wrap.className="st-wrap";
+  const t=document.createElement("table");t.className="st";
+  let h="<thead><tr><th class='corner'>Day</th>"+window.TABLE_COLS.map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>";
+  const n=new Date(),today=(n.getFullYear()===2026&&n.getMonth()===11)?String(n.getDate()):"";
+  window.TABLE.forEach(r=>{
+    h+="<tr"+(r.date===today?" class='today'":"")+"><th scope='row'><b>"+r.day+"</b><span>Dec "+r.date+"</span></th>";
+    r.cells.forEach(c=>{h+="<td colspan='"+(c.span||1)+"' style='background:"+CAT[c.c].color+"'><span class='ic'>"+c.i+"</span><b>"+c.t+"</b>"+(c.s?"<small>"+c.s+"</small>":"")+"</td>"});
+    h+="</tr>";
+  });
+  t.innerHTML=h+"</tbody>";wrap.appendChild(t);return wrap;
+}
 function totals(){
   const t={};DAYS.forEach(d=>d.events.forEach(e=>{t[e.c]=(t[e.c]||0)+tm(e.e)-tm(e.s)}));
   return t;
 }
 function render(){
-  $("#view").innerHTML="";$("#view").appendChild(view==="timetable"?timetable():calendar());
+  $("#view").innerHTML="";$("#view").appendChild(view==="timetable"?timetable():view==="calendar"?calendar():simpleTable());
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
   const t=totals(),keys=["prayer","plan","work","outing"];
   $("#sum").innerHTML=keys.map(k=>"<div><b>"+t[k].toFixed(1)+" h</b>"+CAT[k].label+" this week</div>").join("")+"<div><b>$1,100</b>delivery goal ($500 Mon-Thu, $600 Sat-Sun)</div>";
